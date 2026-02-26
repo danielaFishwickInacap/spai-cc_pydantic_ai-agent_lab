@@ -11,7 +11,9 @@ class IvanTorresOutput(BaseModel):
     description: str = Field(default="", description="La descripcion de la respuesta")
     tools: list[str] = Field(default=[], description="Las herramientas que se han usado")
 
-ivan_torres = Agent("google-gla:gemini-2.5-flash", output_type=IvanTorresOutput)
+ivan_torres = Agent("google-gla:gemini-2.5-flash")
+
+ivan_torres.instrument_all()
 
 @ivan_torres.tool_plain
 def get_temperature(params: GetTemperatureParams) -> float:
